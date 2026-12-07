@@ -14,6 +14,7 @@
 #
 # templateVersion: 12
 # toolchains: node@24,ruby@4.0.10
+# environment: 244da8802971
 # project: cmwz7ixxm000bpe1bwpqq6uld
 # ============================================================================
 name: QuikPilot
@@ -109,6 +110,10 @@ jobs:
         uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38 # v1 (branch tip, 2026-12-03)
         with:
           ruby-version: "4.0.10"
+      - name: Install system packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libvips
       - name: Customer setup steps
         if: hashFiles('.github/actions/quikpilot-setup/action.yml') != ''
         uses: ./.github/actions/quikpilot-setup
